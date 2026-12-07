@@ -73,30 +73,32 @@ iso.png      Isotipo (solo la moto), fondo transparente (256×141); también es 
 
 ## 5. Estructura de la página (en orden)
 
-1. **Encabezado fijo** (fondo Noche): logo, menú (Modelo, Cómo empezar, Ciudades, Preguntas) y botón naranja «Quiero mi moto».
-2. **Portada a pantalla completa** (`#hero`): título «Tu próxima ruta empieza aquí.», texto de apoyo y botones «Quiero mi moto» / «Soy inversionista». A la derecha, **la moto del logo en 3D** (Three.js) con líneas de velocidad detrás. En celular la moto va arriba y el texto abajo.
-3. **Cinta naranja** con mensajes en movimiento: Cuota semanal fija · Motos bien administradas · Reglas claras · Cuentas transparentes · Cali · Medellín · Bogotá.
-4. **Un modelo, tres aliados** (`#modelo`): tres tarjetas (Conductores destacada en Noche, Inversionistas, Ensambladoras), cada una con 3 beneficios y su botón.
-5. **De la solicitud a la calle en cuatro pasos** (`#ruta`, fondo Noche): Déjanos tus datos → Revisamos tu perfil → Firmas con reglas claras → Recibes tu moto.
-6. **Cuota semanal fija, sin sorpresas** (fondo azul) con una semana de ejemplo: seis días «Rueda» y el domingo «Cuota» (marcado como ejemplo).
-7. **Lo que nos guía**: los cuatro valores en tarjetas con el arco de la rueda.
-8. **Ciudades** (`#ciudades`): Cali «Operando» (con pulso naranja), Medellín y Bogotá «Próximamente», unidas por una ruta punteada.
-9. **Preguntas frecuentes** (`#preguntas`): requisitos, valor de la cuota, mantenimiento, inversión, llegada a otras ciudades.
-10. **Contacto** (`#contacto`, fondo Noche): formulario con perfil (Conductor / Inversionista / Ensambladora), nombre, celular, ciudad y mensaje. Arma un mensaje de WhatsApp.
-11. **Pie** con logo y franja naranja.
+Diseño sobrio y corporativo (referencia de estilo: motai.app), con la marca NextRide.
 
-Los botones con `data-perfil="conductor|inversionista|ensambladora"` llevan al formulario con ese perfil ya marcado.
+1. **Encabezado fijo** (fondo Noche): logo, menú (Modelo, Cómo empezar, Cifras, Ciudades, Preguntas) y botón naranja «Quiero mi moto». En celular el menú se abre con el botón de tres rayas.
+2. **Portada** (`#hero`): título «Motos para trabajar, con cuota fija y reglas claras.», texto de apoyo y botones «Quiero mi moto» / «Soy inversionista». A la derecha, **la moto del logo en 3D** (Three.js). En celular la moto va arriba y el texto abajo.
+3. **Franja «Lo que recibes con tu moto»**: cuatro beneficios con ícono.
+4. **Un modelo, tres aliados** (`#modelo`): tres paneles (Conductores en Noche, Inversionistas en azul, Ensambladoras en gris claro), cada uno con 3 beneficios y su enlace al formulario.
+5. **La operación, en cifras reales** (`#cifras`, fondo Noche): motos en la flota, conductores activos y mantenimientos registrados, con fecha de corte. **Las cifras salen de la plataforma de gestión; actualizarlas a mano en el HTML (`data-n` y el texto).**
+6. **De la solicitud a la calle en cuatro pasos** (`#como`).
+7. **Cuota fija, sin sorpresas** (fondo azul) con tres claves.
+8. **Lo que nos guía**: los cuatro valores en tarjetas con el arco de la rueda.
+9. **Ciudades** (`#ciudades`): Cali «Operando», Medellín y Bogotá «Próximamente».
+10. **Preguntas frecuentes** (`#preguntas`).
+11. **Contacto** (`#contacto`, fondo Noche): «Tu próxima ruta empieza aquí.» y formulario en tarjeta blanca. Arma un mensaje de WhatsApp.
+12. **Pie** con logo y columnas de enlaces (Servicios, NextRide, Contacto).
+
+Los enlaces con `data-perfil="conductor|inversionista|ensambladora"` llevan al formulario con ese perfil ya marcado.
 
 ## 6. Detalles técnicos
 
-- **Sin build ni dependencias locales.** Las librerías se cargan por CDN:
+- **Sin build ni dependencias locales.** Librerías por CDN:
   - Three.js `0.186.0` (jsDelivr, con `importmap`) para la moto 3D.
-  - GSAP `3.15.0` + ScrollTrigger + SplitText (jsDelivr) para animaciones.
-  - Google Fonts: Poppins e Inter.
-- **Moto 3D:** el contorno se trazó desde el isotipo del manual con OpenCV y está embebido como polígonos en la constante `MOTO` dentro del `<script type="module">`. Se extruye con `ExtrudeGeometry` (azul el cuerpo, naranja la rueda). Se balancea, se inclina hacia el mouse y la cámara se acerca al bajar. Si no hay WebGL, se muestra `iso.png` como imagen fija (`.hero-poster`).
-- **Animaciones (GSAP):** título letra por letra al cargar; parallax de la portada; títulos y tarjetas que suben al aparecer; en computador la sección de pasos se fija y la motico (`iso.png`) recorre una carretera mientras se baja; en celular la línea se llena hacia abajo; los días de la semana y las ciudades aparecen en secuencia.
-- **Tarjetas físicas:** se inclinan hacia el puntero, se levantan y proyectan sombra; en celular reaccionan al dedo.
-- **Accesibilidad:** respeta `prefers-reduced-motion` (sin animaciones), foco visible, la página se lee completa aunque falle el JavaScript.
+  - Google Fonts: Poppins 600 e Inter 400/600.
+  - Ya no se usa GSAP: las apariciones al bajar y el conteo de las cifras se hacen con `IntersectionObserver`.
+- **Moto 3D:** el contorno se trazó desde el isotipo del manual y está embebido como polígonos en la constante `MOTO` dentro del `<script type="module">`. Se balancea y se inclina hacia el mouse. Si no hay WebGL, se muestra `iso.png` como imagen fija (`.hero-poster`).
+- **WhatsApp:** el botón flotante, el dato de contacto y el botón «Abrir WhatsApp» permanecen ocultos hasta que se configure el número (sección 7).
+- **Accesibilidad:** respeta `prefers-reduced-motion`, foco visible, enlace «Saltar al contenido», la página se lee completa aunque falle el JavaScript.
 - **Diseño:** un solo estilo de marca (no cambia con modo oscuro). Funciona desde 320 px de ancho sin desbordes.
 - **Buscadores:** dirección canónica, etiquetas para compartir y datos estructurados (`Organization` y `FAQPage`) en el `<head>`. Si se cambian las preguntas frecuentes, actualizar también ese bloque `application/ld+json`.
 
@@ -137,4 +139,4 @@ Poner el número con indicativo y sin espacios, por ejemplo `"573001234567"`. Co
 
 **Instrucción sugerida para el nuevo chat:**
 
-> Estoy trabajando la página web de NextRide. Lee el documento adjunto antes de hacer cualquier cambio. Respeta las reglas de marca (colores, tipografías, voz) y mantén las técnicas actuales (moto 3D, animaciones GSAP, tarjetas que se inclinan). No inventes cifras ni datos de contacto. Los cambios se publican subiendo a la rama `main` del repositorio `haydeersco2145/NEXTRIDE`.
+> Estoy trabajando la página web de NextRide. Lee el documento adjunto antes de hacer cualquier cambio. Respeta las reglas de marca (colores, tipografías, voz) y mantén el estilo sobrio actual y la moto 3D de la portada. No inventes cifras ni datos de contacto. Los cambios se publican subiendo a la rama `main` del repositorio `haydeersco2145/NEXTRIDE`.
