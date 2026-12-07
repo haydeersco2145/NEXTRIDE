@@ -6,7 +6,7 @@ Documento para retomar el trabajo de la página web de NextRide en otro chat. Ti
 
 | Qué | Dónde |
 | --- | --- |
-| Página publicada (dominio propio) | https://nextride.com.co/ |
+| Página publicada (dominio propio) | https://www.nextride.com.co/ (`nextride.com.co` redirige aquí) |
 | Dirección de respaldo (Vercel) | https://nextridecom.vercel.app/ |
 | Repositorio de GitHub | https://github.com/haydeersco2145/NEXTRIDE (rama `main`; quedó **público**) |
 | Versión de vista previa en claude.ai | https://claude.ai/artifact/Lkc55eU712crVnsPG8PRL6 (privada) |
@@ -63,6 +63,11 @@ Legibilidad: texto Noche sobre naranja ✓, texto blanco sobre azul ✓, azul cl
 index.html   Toda la página (HTML + CSS + JS en un solo archivo)
 logo.png     Logo completo a color, fondo transparente (720×353), sacado del manual
 og.png       Imagen de vista previa al compartir el link (1200×630, logo sobre fondo blanco)
+logo-270.png Logo reducido (270 px) para encabezado y pie; `logo.png` queda como original
+404.html     Página de "dirección no encontrada" con la marca
+robots.txt   Permiso para buscadores y ubicación del sitemap
+sitemap.xml  Mapa del sitio para Google (una sola página)
+vercel.json  Encabezados de seguridad que aplica Vercel
 iso.png      Isotipo (solo la moto), fondo transparente (256×141); también es el favicon
 ```
 
@@ -92,7 +97,8 @@ Los botones con `data-perfil="conductor|inversionista|ensambladora"` llevan al f
 - **Animaciones (GSAP):** título letra por letra al cargar; parallax de la portada; títulos y tarjetas que suben al aparecer; en computador la sección de pasos se fija y la motico (`iso.png`) recorre una carretera mientras se baja; en celular la línea se llena hacia abajo; los días de la semana y las ciudades aparecen en secuencia.
 - **Tarjetas físicas:** se inclinan hacia el puntero, se levantan y proyectan sombra; en celular reaccionan al dedo.
 - **Accesibilidad:** respeta `prefers-reduced-motion` (sin animaciones), foco visible, la página se lee completa aunque falle el JavaScript.
-- **Diseño:** un solo estilo de marca (no cambia con modo oscuro). Funciona desde 390 px de ancho sin desbordes.
+- **Diseño:** un solo estilo de marca (no cambia con modo oscuro). Funciona desde 320 px de ancho sin desbordes.
+- **Buscadores:** dirección canónica, etiquetas para compartir y datos estructurados (`Organization` y `FAQPage`) en el `<head>`. Si se cambian las preguntas frecuentes, actualizar también ese bloque `application/ld+json`.
 
 ## 7. Configuración del WhatsApp (pendiente)
 
@@ -111,8 +117,10 @@ Poner el número con indicativo y sin espacios, por ejemplo `"573001234567"`. Co
 - [ ] Fotos reales de conductores para portada y sección de pasos.
 - [ ] Validar las respuestas de las preguntas frecuentes con cómo opera el negocio (mantenimiento, requisitos).
 - [ ] Decidir si se cambia el nombre de la marca. Ideas propuestas: Rodá, Rumbo, Flota Clara, Motora, Ruta Fija, Moveo.
-- [x] Dominio propio: nextride.com.co conectado en Vercel (DNS en GoDaddy, registro A `@`).
-- [ ] Agregar `www.nextride.com.co` en Vercel → Settings → Domains y su CNAME en GoDaddy.
+- [x] Dominio propio: nextride.com.co conectado en Vercel (DNS en GoDaddy, registro A `@`). La dirección principal es `www.nextride.com.co`.
+- [ ] Confirmar cómo se cobra de verdad (la plataforma registra cuota diaria de lunes a sábado; la página habla de cuota semanal con pago el domingo) y ajustar textos.
+- [ ] Decidir si la página dice que el conductor recibe la moto al terminar el contrato, y con qué palabras.
+- [ ] Datos legales para el pie: razón social, NIT, dirección y política de tratamiento de datos (Ley 1581 de 2012).
 - [ ] Opcional: poner el repositorio de GitHub en privado (Settings → Change visibility).
 - [ ] Opcional: conectar el formulario a un correo o CRM.
 
@@ -121,7 +129,7 @@ Poner el número con indicativo y sin espacios, por ejemplo `"573001234567"`. Co
 **En Claude Code (con acceso a GitHub):**
 1. Abre una sesión con el repositorio `haydeersco2145/NEXTRIDE` seleccionado, o pide que lo agreguen a la sesión.
 2. Edita `index.html` (y las imágenes si hace falta), haz commit y push a `main`.
-3. Vercel publica solo en https://nextride.com.co/ en menos de un minuto.
+3. Vercel publica solo en https://www.nextride.com.co/ en menos de un minuto.
 
 **En un chat sin acceso al repositorio:**
 1. Pega este documento y adjunta `index.html`, `logo.png`, `iso.png` y el manual de identidad.
