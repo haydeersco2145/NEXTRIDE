@@ -6,7 +6,8 @@ Documento para retomar el trabajo de la página web de NextRide en otro chat. Ti
 
 | Qué | Dónde |
 | --- | --- |
-| Página publicada (Vercel) | https://nextridecom.vercel.app/ |
+| Página publicada (dominio propio) | https://nextride.com.co/ |
+| Dirección de respaldo (Vercel) | https://nextridecom.vercel.app/ |
 | Repositorio de GitHub | https://github.com/haydeersco2145/NEXTRIDE (rama `main`; quedó **público**) |
 | Versión de vista previa en claude.ai | https://claude.ai/artifact/Lkc55eU712crVnsPG8PRL6 (privada) |
 | Manual de identidad | PDF "NextRide-Manual-de-Identidad.pdf" (9 páginas). Súbelo de nuevo al chat si hace falta. |
@@ -61,6 +62,7 @@ Legibilidad: texto Noche sobre naranja ✓, texto blanco sobre azul ✓, azul cl
 ```
 index.html   Toda la página (HTML + CSS + JS en un solo archivo)
 logo.png     Logo completo a color, fondo transparente (720×353), sacado del manual
+og.png       Imagen de vista previa al compartir el link (1200×630, logo sobre fondo blanco)
 iso.png      Isotipo (solo la moto), fondo transparente (256×141); también es el favicon
 ```
 
@@ -109,7 +111,8 @@ Poner el número con indicativo y sin espacios, por ejemplo `"573001234567"`. Co
 - [ ] Fotos reales de conductores para portada y sección de pasos.
 - [ ] Validar las respuestas de las preguntas frecuentes con cómo opera el negocio (mantenimiento, requisitos).
 - [ ] Decidir si se cambia el nombre de la marca. Ideas propuestas: Rodá, Rumbo, Flota Clara, Motora, Ruta Fija, Moveo.
-- [ ] Dominio propio (por ejemplo, nextride.co) y conectarlo en Vercel → Settings → Domains.
+- [x] Dominio propio: nextride.com.co conectado en Vercel (DNS en GoDaddy, registro A `@`).
+- [ ] Agregar `www.nextride.com.co` en Vercel → Settings → Domains y su CNAME en GoDaddy.
 - [ ] Opcional: poner el repositorio de GitHub en privado (Settings → Change visibility).
 - [ ] Opcional: conectar el formulario a un correo o CRM.
 
@@ -118,7 +121,7 @@ Poner el número con indicativo y sin espacios, por ejemplo `"573001234567"`. Co
 **En Claude Code (con acceso a GitHub):**
 1. Abre una sesión con el repositorio `haydeersco2145/NEXTRIDE` seleccionado, o pide que lo agreguen a la sesión.
 2. Edita `index.html` (y las imágenes si hace falta), haz commit y push a `main`.
-3. Vercel publica solo en https://nextridecom.vercel.app/ en menos de un minuto.
+3. Vercel publica solo en https://nextride.com.co/ en menos de un minuto.
 
 **En un chat sin acceso al repositorio:**
 1. Pega este documento y adjunta `index.html`, `logo.png`, `iso.png` y el manual de identidad.
