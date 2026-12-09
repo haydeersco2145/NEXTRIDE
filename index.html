@@ -284,6 +284,22 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
 
 /* floating whatsapp (only when the number is set) */
 .wa-flot{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#0B2B16;font:600 14.5px/1 var(--body);text-decoration:none;padding:12px 18px 12px 14px;border-radius:var(--pill);box-shadow:0 12px 28px -10px rgba(0,0,0,.45)}
+/* mini formulario del botón de WhatsApp */
+.wa-panel{position:fixed;right:18px;bottom:84px;z-index:45;width:min(360px,calc(100vw - 32px));background:#fff;color:var(--noche);border-radius:20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);padding:20px 20px 18px}
+.wa-panel[hidden]{display:none}
+#wa-form{display:block;grid-template-columns:none;padding:0;margin:0;background:none;box-shadow:none;border:0;border-radius:0;color:inherit}
+#wa-form label{grid-column:auto}
+.wa-panel h2{font:600 19px/1.25 var(--display);margin:0 34px 4px 0}
+.wa-panel .sub{font-size:14px;color:#5B6B75;margin:0 0 14px}
+.wa-panel label{display:block;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.wa-panel input,.wa-panel select{display:block;width:100%;margin-top:6px;min-height:44px;padding:10px 12px;border:1.5px solid #CCD5DB;border-radius:12px;font:400 16px/1.2 var(--body);color:var(--noche);background:#fff}
+.wa-panel input:focus,.wa-panel select:focus{outline:3px solid rgba(2,113,182,.25);border-color:#0271B6}
+.wa-panel .wa-aviso{font-size:13.5px;color:#B3261E;margin:0 0 10px}
+.wa-panel .wa-ir{width:100%;min-height:48px;border:0;border-radius:var(--pill);background:#25D366;color:#0B2B16;font:700 15.5px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.wa-panel .wa-ir:hover{background:#3BE07A}
+.wa-panel .wa-ir svg{width:22px;height:22px}
+.wa-cerrar{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#EEF2F4;color:var(--noche);font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:520px){.wa-panel{right:16px;left:16px;width:auto;bottom:80px}}
 .wa-flot svg{width:24px;height:24px}
 .wa-flot:hover{background:#3BE07A}
 @media (max-width:520px){.wa-flot span{display:none}.wa-flot{padding:14px}}
@@ -572,7 +588,19 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
   <div class="wrap legal"><span>© 2026 NextRide</span><span>Cali, Colombia</span></div>
 </footer>
 
-<a class="wa-flot" id="wa-flot" href="#contacto" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.090-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.200-.480-.410-.420-.560-.420h-.480c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.460-.600 1.660-1.170.210-.580.210-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg><span>Habla con NextRide</span></a>
+<div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-titulo" hidden>
+  <button class="wa-cerrar" type="button" id="wa-cerrar" aria-label="Cerrar">×</button>
+  <h2 id="wa-titulo">Escríbenos por WhatsApp</h2>
+  <p class="sub">Déjanos tus datos y te llevamos al chat con tu mensaje listo.</p>
+  <form id="wa-form" novalidate>
+    <label for="w-nombre">Nombre y apellido<input id="w-nombre" name="nombre" autocomplete="name" required></label>
+    <label for="w-cel">Celular<input id="w-cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" required></label>
+    <label for="w-lic">¿Licencia de moto vigente?<select id="w-lic" name="licencia"><option value="sí">Sí</option><option value="en trámite">En trámite</option><option value="no">No</option></select></label>
+    <p class="wa-aviso" id="wa-aviso" hidden role="alert"></p>
+    <button class="wa-ir" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200z"/></svg>Ir a WhatsApp</button>
+  </form>
+</div>
+<a class="wa-flot" id="wa-flot" href="#contacto" aria-controls="wa-panel" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.090-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.200-.480-.410-.420-.560-.420h-.480c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.460-.600 1.660-1.170.210-.580.210-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg><span>Habla con NextRide</span></a>
 
 <script>
 window.NR_CONFIG = { whatsapp: "573234485123" }; // e.g. "573001234567" (country code + number, digits only)
@@ -596,7 +624,24 @@ window.NR_CONFIG = { whatsapp: "573234485123" }; // e.g. "573001234567" (country
     nota.hidden = true;
     // WhatsApp se abre solo después de dejar los datos: el botón flotante lleva al formulario
     const flot = document.getElementById("wa-flot"); flot.hidden = false;
-    flot.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("contacto").scrollIntoView({ behavior: quietoWA ? "auto" : "smooth" }); setTimeout(() => f.nombre.focus({ preventScroll: true }), quietoWA ? 0 : 600); });
+    const panel = document.getElementById("wa-panel"), wf = document.getElementById("wa-form"), wav = document.getElementById("wa-aviso");
+    const abrir = (o) => { panel.hidden = !o; flot.setAttribute("aria-expanded", String(o)); if (o) wf.nombre.focus(); else flot.focus(); };
+    flot.addEventListener("click", (e) => { e.preventDefault(); abrir(panel.hidden); });
+    document.getElementById("wa-cerrar").addEventListener("click", () => abrir(false));
+    wf.addEventListener("input", () => { wav.hidden = true; });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) abrir(false); });
+    wf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = wf.nombre.value.trim(), cel = wf.cel.value.trim();
+      if (!nombre || cel.replace(/\D/g, "").length < 7) {
+        wav.hidden = false;
+        wav.textContent = !nombre ? "Escribe tu nombre para saber con quién hablamos." : "Escribe un celular válido para poder contactarte.";
+        (nombre ? wf.cel : wf.nombre).focus(); return;
+      }
+      wav.hidden = true;
+      const texto = "Hola NextRide, soy " + nombre + ". Soy conductor y quiero mi moto. Licencia de moto vigente: " + wf.licencia.value + ". Mi celular es " + cel + ".";
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    });
   }
   const etiquetas = { conductor: "conductor" };
   f.addEventListener("submit", (e) => {
