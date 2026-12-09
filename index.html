@@ -19,7 +19,7 @@
 <title>NextRide | Tu moto para trabajar en Cali</title>
 <meta name="description" content="NextRide en Cali: recibe una moto para trabajar, paga una cuota diaria fija y en 18 meses la moto es tuya.">
 <script>document.documentElement.classList.remove("no-js")</script>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"NextRide","url":"https://www.nextride.com.co/","logo":"https://www.nextride.com.co/logo.png","description":"NextRide en Cali: recibe una moto para trabajar, paga una cuota diaria fija y en 18 meses la moto es tuya.","areaServed":{"@type":"City","name":"Cali"},"address":{"@type":"PostalAddress","addressLocality":"Cali","addressCountry":"CO"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué necesito para recibir una moto?","acceptedAnswer":{"@type":"Answer","text":"Documento de identidad, licencia de conducción vigente para moto y ganas de trabajar. En la llamada te contamos el resto de requisitos."}},{"@type":"Question","name":"¿Cuánto es la cuota?","acceptedAnswer":{"@type":"Answer","text":"Depende del modelo de moto. Te damos el valor exacto antes de firmar y se mantiene fijo durante el contrato."}},{"@type":"Question","name":"¿Quién se encarga del mantenimiento?","acceptedAnswer":{"@type":"Answer","text":"El mantenimiento preventivo está incluido en tu cuota. Sigue el plan del manual de garantía de la moto y se hace según el kilometraje. Te avisamos cuándo te toca y coordinamos la cita. El plan de mantenimientos queda escrito en tu contrato."}},{"@type":"Question","name":"¿Cuándo la moto pasa a ser mía?","acceptedAnswer":{"@type":"Answer","text":"Al terminar los 18 meses del contrato con tus cuotas al día. El contrato explica paso a paso cómo se hace el traspaso a tu nombre."}},{"@type":"Question","name":"¿Cuándo llegan a Medellín y Bogotá?","acceptedAnswer":{"@type":"Answer","text":"Estamos preparando la llegada a ambas ciudades. Déjanos tus datos y te avisamos primero."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"NextRide","url":"https://www.nextride.com.co/","logo":"https://www.nextride.com.co/logo.png","description":"NextRide en Cali: recibe una moto para trabajar, paga una cuota diaria fija y en 18 meses la moto es tuya.","sameAs":["https://www.instagram.com/nextridemotoscali/"],"areaServed":{"@type":"City","name":"Cali"},"address":{"@type":"PostalAddress","addressLocality":"Cali","addressCountry":"CO"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué necesito para recibir una moto?","acceptedAnswer":{"@type":"Answer","text":"Documento de identidad, licencia de conducción vigente para moto y ganas de trabajar. En la llamada te contamos el resto de requisitos."}},{"@type":"Question","name":"¿Cuánto es la cuota?","acceptedAnswer":{"@type":"Answer","text":"Depende del modelo de moto. Te damos el valor exacto antes de firmar y se mantiene fijo durante el contrato."}},{"@type":"Question","name":"¿Quién se encarga del mantenimiento?","acceptedAnswer":{"@type":"Answer","text":"El mantenimiento preventivo está incluido en tu cuota. Sigue el plan del manual de garantía de la moto y se hace según el kilometraje. Te avisamos cuándo te toca y coordinamos la cita. El plan de mantenimientos queda escrito en tu contrato."}},{"@type":"Question","name":"¿Cuándo la moto pasa a ser mía?","acceptedAnswer":{"@type":"Answer","text":"Al terminar los 18 meses del contrato con tus cuotas al día. El contrato explica paso a paso cómo se hace el traspaso a tu nombre."}},{"@type":"Question","name":"¿Cuándo llegan a Medellín y Bogotá?","acceptedAnswer":{"@type":"Answer","text":"Estamos preparando la llegada a ambas ciudades. Déjanos tus datos y te avisamos primero."}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script type="importmap">
@@ -151,6 +151,12 @@ h3{font-size:20px}
 .serv.c .ir{border-top-color:#CBD5DB}
 .serv .ir svg{width:22px;height:22px;transition:transform .2s ease}
 .serv:hover .ir svg{transform:translateX(5px)}
+/* fotos reales */
+.foto-banda{margin:28px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:2/1;background:#E8EDF0}
+.foto-banda img,.foto-m img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos-mant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:24px}
+.foto-m{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#E8EDF0}
+@media (max-width:760px){.foto-banda{aspect-ratio:4/3}.fotos-mant{grid-template-columns:1fr;gap:16px}}
 @media (max-width:960px){.servicios{grid-template-columns:1fr}.serv{min-height:0}.serv .ic{margin-bottom:0}.serv .arco{width:150px;height:150px;right:-44px;top:-44px}.serv .quien{margin-top:26px}}
 
 /* numbers */
@@ -375,6 +381,7 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
           <span class="ir">Empezar ahora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
+      <figure class="foto-banda rv"><img src="foto-flota.webp" alt="Motos nuevas de color negro en fila, listas para entregar" width="1080" height="540" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -421,6 +428,10 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
           <h2>Tu moto revisada antes de que falle.</h2>
         </div>
         <p class="lead rv">Una moto que se vara es un día sin producir. Por eso el mantenimiento preventivo va incluido en tu cuota y sigue el plan del fabricante.</p>
+      </div>
+      <div class="fotos-mant">
+        <figure class="foto-m rv"><img src="foto-tecnico.webp" alt="Técnico revisando el sistema eléctrico de una moto en el taller" width="940" height="705" loading="lazy" decoding="async"></figure>
+        <figure class="foto-m rv" style="--d:70ms"><img src="foto-taller.webp" alt="Taller con motos sobre elevadores para mantenimiento" width="1080" height="810" loading="lazy" decoding="async"></figure>
       </div>
       <div class="valores">
         <article class="valor rv"><svg class="arco" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M17 9A16 16 0 1 1 9 17" stroke="#F65A05" stroke-width="4.500" stroke-linecap="round"/></svg><h3>Incluido en tu cuota</h3><p>No pagas aparte por los mantenimientos del plan.</p></article>
@@ -490,6 +501,7 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
         <p class="lead">Llena el formulario y te dejamos listo el mensaje para WhatsApp con tus datos. Te contamos el valor de la cuota y los requisitos.</p>
         <div class="datos">
           <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.200 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg></i><div><small>Sede</small>Cali, Colombia</div></div>
+          <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></i><div><small>Instagram</small><a href="https://www.instagram.com/nextridemotoscali/" target="_blank" rel="noopener">@nextridemotoscali</a></div></div>
           <div class="dato" id="dato-wa" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.090-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.200-.480-.410-.420-.560-.420h-.480c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.460-.600 1.660-1.170.210-.580.210-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg></i><div><small>WhatsApp</small><a id="wa-link" href="#" target="_blank" rel="noopener"></a></div></div>
         </div>
       </div>
@@ -552,6 +564,7 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
       <ul>
         <li>Cali, Colombia</li>
         <li><a href="#contacto">Escríbenos</a></li>
+        <li><a href="https://www.instagram.com/nextridemotoscali/" target="_blank" rel="noopener">Instagram @nextridemotoscali</a></li>
         <li><a href="#contacto">¿Inversionista o aliado? Escríbenos</a></li>
       </ul>
     </div>
@@ -562,7 +575,7 @@ footer{background:var(--noche-3);color:#B9C6CE;font-size:14.5px}
 <a class="wa-flot" id="wa-flot" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800-.230-.090-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.200-.480-.410-.420-.560-.420h-.480c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050 0 1.210.880 2.380 1 2.540.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.460-.600 1.660-1.170.210-.580.210-1.070.140-1.170-.060-.110-.220-.170-.470-.290z"/></svg><span>Habla con NextRide</span></a>
 
 <script>
-window.NR_CONFIG = { whatsapp: "" }; // e.g. "573001234567" (country code + number, digits only)
+window.NR_CONFIG = { whatsapp: "573234485123" }; // e.g. "573001234567" (country code + number, digits only)
 (function(){
   const perfilDe = (v) => document.getElementById("p-" + v);
   document.querySelectorAll("[data-perfil]").forEach(a => a.addEventListener("click", () => { const r = perfilDe(a.dataset.perfil); if (r) r.checked = true; }));
